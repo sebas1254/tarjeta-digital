@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOI Odontología Estética - Tarjeta Digital Responsiva</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #c9a063;
+            --primary-gold-dark: #b08950;
+            --secondary-dark: #111111;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --white-pure: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Fondo Animado */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #e6e6e6, #f9f9f9, #f2f2f2, #e0e0e0);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Ocupa al menos toda la altura */
+            padding: 20px; /* Padding para que no toque los bordes en móvil */
+            box-sizing: border-box;
+        }
+
+        /* Tarjeta Responsiva con Glassmorphism */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 400px; /* Ancho máximo para desktop */
+            /* Altura adaptable: máximo 90% de la pantalla o 750px */
+            height: auto;
+            max-height: 90vh; 
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            animation: cardEntrance 1s ease-out;
+            position: relative;
+        }
+
+        @media (min-height: 850px) {
+            .card { max-height: 750px; } /* Límite de altura en pantallas muy altas */
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Encabezado */
+        .header {
+            background-image: linear-gradient(135deg, rgba(17, 17, 17, 0.92) 0%, rgba(51, 51, 51, 0.85) 100%), url('https://images.unsplash.com/photo-1598971861713-39ac496e7920?q=80&w=600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 40px 20px 50px 20px; /* Espacio extra abajo para el menú negativo */
+            color: var(--text-light);
+            text-align: center;
+            border-bottom: 4px solid var(--primary-gold);
+            flex-shrink: 0; /* No se encoge */
+        }
+
+        .logo-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 5px solid var(--primary-gold);
+            margin-bottom: 15px;
+            background-color: var(--white-pure);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Brillo logo */
+        .logo-placeholder::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -100%;
+            width: 200%; height: 200%;
+            background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg);
+            animation: logoShine 3.5s infinite;
+        }
+
+        @keyframes logoShine {
+            0% { left: -100%; }
+            15% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .logo-placeholder i {
+            font-size: 3rem;
+            color: var(--primary-gold);
+        }
+
+        .header h2 {
+            font-size: 1.4rem;
+            margin: 0 0 5px 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-gold);
+            font-weight: 500;
+        }
+
+        /* Menú de Navegación Responsivo */
+        .nav-menu {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin: -30px 20px 15px 20px; /* Margen negativo superior */
+            padding: 8px;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            font-size: 0.75rem;
+            color: #666;
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1; /* Todos ocupan lo mismo */
+            padding: 10px 5px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .nav-item i {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f2f2f2;
+            color: var(--secondary-dark);
+        }
+
+        .nav-item.active {
+            color: var(--text-light);
+            background-color: var(--secondary-dark);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-item.active i {
+            color: var(--primary-gold);
+        }
+
+        /* Contenedor de Contenido con Scroll Interno */
+        .content-container {
+            flex: 1; /* Ocupa el espacio restante */
+            overflow-y: auto; /* Scroll vertical si el contenido excede */
+            padding: 10px 25px 20px 25px;
+            scroll-behavior: smooth;
+        }
+
+        /* Estilos de Scrollbar Interna */
+        .content-container::-webkit-scrollbar {
+            width: 5px;
+        }
+        .content-container::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.03);
+            border-radius: 10px;
+        }
+        .content-container::-webkit-scrollbar-thumb {
+            background: rgba(201, 160, 99, 0.3);
+            border-radius: 10px;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.6s ease;
+            color: var(--text-dark);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h3 {
+            color: var(--secondary-dark);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 10px 0 20px 0;
+            text-align: center;
+        }
+        
+        .content-section h3::after {
+            content: '';
+            display: block;
+            width: 40px; height: 3px;
+            background-color: var(--primary-gold);
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Botones Responsivos */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            width: 100%; /* Ocupa todo el ancho */
+            box-sizing: border-box;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -100%;
+            width: 200%; height: 200%;
+            background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover::after {
+            left: 100%;
+            transition: all 0.6s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn:active { transform: translateY(1px) scale(0.99); }
+        .btn i { margin-right: 10px; font-size: 1.2rem; }
+        
+        .whatsapp { 
+            background-color: #25d366; 
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.15);
+        }
+
+        .maps { 
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+            box-shadow: 0 5px 15px rgba(201, 160, 99, 0.15);
+        }
+
+        .social-dark { 
+            background-color: var(--secondary-dark); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Grid de Servicios Responsivo */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 columnas */
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px 10px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-card:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(201, 160, 99, 0.2);
+        }
+
+        .service-card i {
+            color: var(--primary-gold);
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        
+        .service-card span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--secondary-dark);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 0.7rem;
+            color: #888;
+            background: rgba(0,0,0,0.02);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">
+            <div class="logo-placeholder">
+                <i class="fas fa-tooth"></i>
+            </div>
+            <h2>Dra. Samantha López</h2>
+            <p>MOOI - Odontología Estética</p>
+        </div>
+
+        <div class="nav-menu">
+            <div class="nav-item active" onclick="showSection('inicio', this)">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </div>
+            <div class="nav-item" onclick="showSection('servicios', this)">
+                <i class="fas fa-star"></i>
+                <span>Servicios</span>
+            </div>
+            <div class="nav-item" onclick="showSection('contacto', this)">
+                <i class="fas fa-calendar-check"></i>
+                <span>Citas</span>
+            </div>
+        </div>
+
+        <div class="content-container">
+            <div id="inicio" class="content-section active">
+                <h3>Tu Nueva Sonrisa</h3>
+                <p style="text-align: center; line-height: 1.6; color: #555; font-size: 0.9rem; margin-bottom: 20px;">
+                    Bienvenido a <strong>MOOI</strong>. Expertos en diseño de sonrisa y estética dental integral. Combinamos arte y tecnología para resaltar tu belleza natural.
+                </p>
+                <a href="https://goo.gl/maps/tu-link-aqui" target="_blank" class="btn maps">
+                    <i class="fas fa-map-marker-alt"></i> Cómo Llegar
+                </a>
+            </div>
+
+            <div id="servicios" class="content-section">
+                <h3>Especialidades MOOI</h3>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-magic"></i>
+                        <span>Diseño Digital</span>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-tooth"></i>
+                        <span>Carillas Estéticas</span>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-sparkles"></i>
+                        <span>Blanqueamiento</span>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Estética Integral</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contacto" class="content-section">
+                <h3>Agendar Cita</h3>
+                <p style="text-align: center; margin-bottom: 20px; color: #555; font-size: 0.9rem;">
+                    Reserva tu valoración directamente por WhatsApp. ¡Estamos listos para atenderte!
+                </p>
+                <a href="https://wa.me/525544561618?text=Hola%20Dra.%20Samantha,%20quiero%20agendar%20una%20cita%20de%20valoración%20en%20MOOI" class="btn whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Citas
+                </a>
+                
+                <div style="margin-top: 25px;">
+                    <p style="text-align: center; font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Conoce nuestro trabajo:</p>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="https://instagram.com/tuusuario" target="_blank" class="btn social-dark" style="margin: 0; flex: 1; padding: 12px;">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="https://facebook.com/tuusuario" target="_blank" class="btn social-dark" style="margin: 0; flex: 1; padding: 12px;">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy; 2023 MOOI Odontología Estética.
+        </div>
+    </div>
+
+    <script>
+        function showSection(id, menuItem) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Quitar clase activa del menú
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Mostrar la seleccionada
+            document.getElementById(id).classList.add('active');
+            // Activar item de menú clicado
+            menuItem.classList.add('active');
+            
+            // Scroll al inicio del contenedor interno
+            document.querySelector('.content-container').scrollTop = 0;
+        }
+    </script>
+
+</body>
+</html>
